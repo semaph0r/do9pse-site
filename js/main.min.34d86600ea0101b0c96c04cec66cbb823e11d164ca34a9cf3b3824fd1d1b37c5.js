@@ -1,0 +1,1 @@
+(function(){"use strict";var e=document.querySelector(".nav-toggle"),t=document.querySelector("nav.top ul");e&&t&&e.addEventListener("click",function(){t.classList.toggle("open");var n=t.classList.contains("open");e.setAttribute("aria-expanded",n?"true":"false")})})()
