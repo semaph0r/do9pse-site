@@ -1,0 +1,17 @@
+{{/*
+  Empty-state partial.
+  Params (dict):
+    icon      — unicode/emoji or SVG string to display as the section glyph
+    heading   — i18n key for the headline
+    body      — i18n key for the body copy
+    cta_text  — (optional) i18n key for CTA label
+    cta_url   — (optional) destination URL for the CTA
+*/}}
+<div class="empty-state" role="status" aria-live="polite">
+  {{ with .icon }}<span class="icon" aria-hidden="true">{{ . | safeHTML }}</span>{{ end }}
+  <h3>{{ i18n .heading }}</h3>
+  <p>{{ i18n .body }}</p>
+  {{ if and .cta_text .cta_url }}
+    <a class="cta" href="{{ .cta_url }}"{{ if hasPrefix .cta_url "http" }} rel="noopener"{{ end }}>{{ i18n .cta_text }}</a>
+  {{ end }}
+</div>

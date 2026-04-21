@@ -1,0 +1,35 @@
+{{ define "main" }}
+<section class="list-hero">
+  <div class="wrap">
+    <h1>{{ i18n "section_blog" }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Content }}<div style="margin-top:14px;">{{ . }}</div>{{ end }}
+  </div>
+</section>
+
+<div class="wrap" style="padding: 48px 0;">
+  {{ $pages := .Pages.ByDate.Reverse }}
+  {{ if $pages }}
+    <div class="blog">
+      {{ range $pages }}
+        <a class="post" href="{{ .RelPermalink }}">
+          <div class="meta">
+            {{ with index .Params.categories 0 }}<span class="cat">{{ . }}</span>{{ end }}
+            {{ .Date | time.Format ":date_long" }} &middot; {{ .ReadingTime }} {{ i18n "blog_minutes" }}
+          </div>
+          <h4>{{ .Title }}</h4>
+          {{ with .Summary }}<p>{{ . | plainify | truncate 160 }}</p>{{ end }}
+          <div class="read">{{ i18n "blog_read_more" }} ─▸</div>
+        </a>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ partial "empty-state.html" (dict
+      "icon"     "✏️"
+      "heading"  "empty_blog_heading"
+      "body"     "empty_blog_body"
+      "cta_text" "empty_blog_cta"
+      "cta_url"  "/index.xml") }}
+  {{ end }}
+</div>
+{{ end }}

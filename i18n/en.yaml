@@ -1,0 +1,169 @@
+# ================================================================
+# DO9PSE — English (source of truth) UI strings
+# When adding a new key here, also add the same key to de.yaml as "FIXME".
+# ================================================================
+
+# -------- Site meta --------
+site_brand:        "Field Station · DO9PSE"
+
+# -------- Navigation --------
+nav_home:          "Home"
+nav_blog:          "Blog"
+nav_pota:          "POTA"
+nav_sota:          "SOTA"
+nav_cota:          "COTA"
+nav_equipment:     "Equipment"
+nav_about:         "About"
+
+# -------- Section headings --------
+section_blog:      "Dispatches"
+section_pota:      "POTA Activations"
+section_sota:      "SOTA Activations"
+section_cota:      "COTA Activations"
+section_equipment: "Station Equipment"
+
+# -------- Hero / home page poster --------
+hero_eyebrow:        "A Ham Radio Field Station"
+hero_kicker:         "Signals from"
+hero_title_line1:    "the Rhine"
+hero_title_line2:    "& Beyond"
+hero_sub:            "Trail notes, QSOs and handlebar hours from Koblenz. Summits · parks · portable antennas · loaded panniers · a soldering iron still warm on the bench."
+hero_ribbon_right:   "On the air since 2004 · Radio Amateur Service"
+
+# -------- Home page sections --------
+home_about_heading:        "Station Keeper"
+home_about_stamp:          "file no. 001"
+home_about_lede:           "Part engineer, part radio amateur. One foot in the compiler, the other in a well-worn cycling shoe halfway up a Hunsrück summit."
+home_about_body1:          "I'm <b>{operator}</b>, callsign <b>{callsign}</b>, broadcasting from {qth} at the confluence of the Rhine and Moselle. Licensed since <b>2004</b> and still tinkering. By day I write software; by evening I'm chasing propagation on twenty metres or winding a common-mode choke at the kitchen table."
+home_about_body2:          "Most trips I reach under my own power. A loaded <b>bikepacking rig</b> carries the radio, the wire and the coffee; the legs carry the rest. This station runs on curiosity and <b>5 watts of QRP</b>."
+home_about_signature:      "— de DO9PSE / 73"
+home_stat_licensed:        "Licensed"
+home_stat_qrp:             "5 Watts"
+home_stat_grid:            "Home Grid"
+home_stat_favband:         "Favourite Band"
+
+home_passport_heading:     "The Passport"
+home_passport_stamp:       "entries & endorsements"
+passport_empty_label:      "No entry yet"
+passport_empty_body:       "Awaiting first activation"
+passport_empty_note_strong: "Clean pages."
+passport_empty_note:       "The passport is waiting for its first ink. Activations on POTA, SOTA, and COTA will appear as stamps here."
+
+home_fieldlog_heading:     "Field Log"
+home_fieldlog_stamp:       "notebook · vol. i"
+home_fieldlog_empty:       "No activations logged yet — the first one is coming soon."
+
+home_stations_heading:     "HQ & Waypoints"
+home_stations_stamp:       "one home · many benches"
+home_stations_hq:          "Home Port"
+home_stations_hq_title:    "The HQ"
+home_stations_hq_tagline:  "Fixed station. Kettle always on. Ground rod sunk deep into the garden."
+home_stations_way:         "On the Move"
+home_stations_way_title:   "The Waypoints"
+home_stations_way_tagline: "Temporary benches. A bike, a tree branch, a thermos. The station packs up in fifteen minutes."
+home_stations_tag_field:   "Field"
+home_stations_tag_shack:   "Shack"
+home_stations_tag_portable: "Portable"
+home_stations_empty:       "Station inventory coming soon — equipment will appear here as it's catalogued."
+
+home_dispatches_heading:   "Dispatches"
+home_dispatches_stamp:     "hand-typed"
+home_dispatches_empty:     "No posts yet — the first dispatch is being written."
+
+# -------- POTA metadata labels --------
+pota_park_ref:      "Park Reference"
+pota_park_name:     "Park"
+pota_location:      "Location"
+pota_bands:         "Bands"
+pota_modes:         "Modes"
+pota_qso_count:     "QSOs"
+pota_qualified:     "Qualified"
+pota_logbook:       "Logbook"
+pota_yes:           "Yes"
+pota_no:            "No"
+
+# -------- SOTA metadata labels --------
+sota_summit_ref:    "Summit Reference"
+sota_summit_name:   "Summit"
+sota_altitude:      "Altitude"
+sota_points:        "Points"
+sota_bands:         "Bands"
+sota_modes:         "Modes"
+sota_qso_count:     "QSOs"
+sota_s2s:           "Summit-to-Summit QSOs"
+sota_qualified:     "Qualified"
+sota_logbook:       "Logbook"
+sota_gpx:           "Download GPX Track"
+
+# -------- COTA metadata labels --------
+cota_castle_ref:    "Castle Reference"
+cota_castle_name:   "Castle"
+cota_location:      "Location"
+cota_castle_type:   "Type"
+cota_build_century: "Built"
+cota_bands:         "Bands"
+cota_modes:         "Modes"
+cota_qso_count:     "QSOs"
+cota_qualified:     "Qualified"
+cota_logbook:       "Logbook"
+cota_website:       "Castle Website"
+cota_gpx:           "Download GPX Track"
+cota_yes:           "Yes"
+cota_no:            "No"
+
+# -------- Equipment metadata labels --------
+eq_category:        "Category"
+eq_manufacturer:    "Manufacturer"
+eq_model:           "Model"
+eq_acquired:        "Acquired"
+eq_retired:         "Retired"
+eq_bands:           "Bands"
+eq_modes:           "Modes"
+eq_power:           "Max TX Power"
+eq_power_unit:      "W"
+eq_portable:        "Portable / Field Use"
+eq_rating:          "Personal Rating"
+eq_manual:          "Manual"
+eq_purchase:        "Purchase Link"
+eq_rig:             "Transceiver"
+eq_antenna:         "Antenna"
+eq_used_on:         "Used on these activations"
+
+# -------- Blog labels --------
+blog_read_more:     "Read more"
+blog_posted_on:     "Posted on"
+blog_tags:          "Tags"
+blog_rss:           "Subscribe via RSS"
+blog_minutes:       "min read"
+
+# -------- Empty states --------
+empty_section_heading:    "Nothing here yet"
+empty_section_body:       "This section is waiting for its first entry."
+empty_blog_heading:       "No posts yet"
+empty_blog_body:          "The first entry is on its way. Check back soon, or subscribe via RSS to be notified when it goes live."
+empty_blog_cta:           "Subscribe via RSS"
+empty_pota_heading:       "No activations logged yet"
+empty_pota_body:          "POTA activations will appear here once they are uploaded and confirmed on the POTA platform."
+empty_pota_cta:           "What is POTA?"
+empty_sota_heading:       "No summits activated yet"
+empty_sota_body:          "SOTA activation reports will be posted here after each outing."
+empty_sota_cta:           "What is SOTA?"
+empty_cota_heading:       "No castles activated yet"
+empty_cota_body:          "COTA activation reports will be posted here after each outing. Castles on the Air combines amateur radio with history."
+empty_cota_cta:           "What is COTA?"
+empty_equipment_heading:  "Station inventory coming soon"
+empty_equipment_body:     "The equipment list is being compiled. A full station overview including field gear will be published shortly."
+
+# -------- Footer --------
+footer_rights:      "All rights reserved"
+footer_built:       "Built with Hugo"
+footer_tagline:     "A hand-rolled field station on the Rhine. No trackers, no cookies, no ads. Written between activations, edited by the rain."
+footer_signoff:     "see you on the air."
+footer_directories: "Directories"
+footer_feeds:       "Feeds"
+footer_contact:     "Contact"
+
+# -------- Accessibility --------
+aria_lang_switch:   "Switch language"
+aria_nav_toggle:    "Toggle navigation"
+aria_rss:           "RSS feed"

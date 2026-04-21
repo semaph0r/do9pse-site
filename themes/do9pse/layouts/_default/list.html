@@ -1,0 +1,26 @@
+{{ define "main" }}
+<section class="list-hero">
+  <div class="wrap">
+    <h1>{{ .Title }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Content }}<div style="margin-top:14px;">{{ . }}</div>{{ end }}
+  </div>
+</section>
+
+<div class="wrap" style="padding: 48px 0;">
+  {{ $pages := .Pages }}
+  {{ if $pages }}
+    <div class="list-items three">
+      {{ range $pages.ByDate.Reverse }}
+        <a class="post" href="{{ .RelPermalink }}">
+          <div class="meta">{{ .Date | time.Format ":date_long" }}</div>
+          <h4>{{ .Title }}</h4>
+          {{ with .Summary }}<p>{{ . | plainify | truncate 140 }}</p>{{ end }}
+        </a>
+      {{ end }}
+    </div>
+  {{ else }}
+    {{ partial "empty-state.html" (dict "icon" "📄" "heading" "empty_section_heading" "body" "empty_section_body") }}
+  {{ end }}
+</div>
+{{ end }}

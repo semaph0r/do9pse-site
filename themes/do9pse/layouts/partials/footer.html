@@ -1,0 +1,31 @@
+<footer class="camp">
+  <div class="wrap cols">
+    <div>
+      <div class="camp-stamp">◆ {{ .Site.Params.callsign }} · {{ .Site.Params.locator }} ◆</div>
+      <p>{{ .Site.Params.bio | default (i18n "footer_tagline") }}</p>
+      <p style="margin-top:12px;">73 de {{ .Site.Params.operator }} &mdash; {{ i18n "footer_signoff" }}</p>
+    </div>
+    <div>
+      <h5>{{ i18n "footer_directories" }}</h5>
+      {{ with .Site.Params.qrz_url }}<a href="{{ . }}" rel="noopener">qrz.com/db/{{ $.Site.Params.callsign }}</a>{{ end }}
+      <a href="https://sotawatch.sota.org.uk" rel="noopener">sotawatch.sota.org.uk</a>
+      <a href="https://pota.app" rel="noopener">pota.app</a>
+      <a href="https://cota.de" rel="noopener">cota.de</a>
+    </div>
+    <div>
+      <h5>{{ i18n "footer_feeds" }}</h5>
+      <a href="{{ "/index.xml" | relURL }}" aria-label="{{ i18n "aria_rss" }}">{{ i18n "blog_rss" }}</a>
+      {{ with .Site.Params.eqsl_url }}<a href="{{ . }}" rel="noopener">eqsl.cc</a>{{ end }}
+      {{ if .Site.Params.lotw_active }}<a href="https://lotw.arrl.org" rel="noopener">LoTW</a>{{ end }}
+    </div>
+    <div>
+      <h5>{{ i18n "footer_contact" }}</h5>
+      <a href="{{ .Site.Params.qrz_url | default "#" }}" rel="noopener">{{ .Site.Params.callsign }} @ QRZ</a>
+      <a href="{{ "/about/" | relLangURL }}">{{ i18n "nav_about" }}</a>
+    </div>
+    <div class="fine" style="grid-column: 1 / -1;">
+      <span>&copy; {{ now.Year }} &middot; {{ .Site.Params.callsign }} &middot; {{ .Site.Params.qth }} &middot; {{ i18n "footer_rights" }}</span>
+      <span>{{ i18n "footer_built" }} &middot; Hugo v{{ hugo.Version }}</span>
+    </div>
+  </div>
+</footer>

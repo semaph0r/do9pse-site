@@ -1,0 +1,16 @@
+{{/* Expects a .Page (Regular Page) with SOTA front matter. */}}
+<a class="trip" href="{{ .RelPermalink }}">
+  <div class="map" aria-hidden="true">▲</div>
+  <div class="body">
+    <div class="refn">SOTA · {{ .Params.summit_ref }}</div>
+    <span class="date">{{ .Date | time.Format ":date_long" }}</span>
+    <h3>{{ .Params.summit_name | default .Title }}</h3>
+    <p class="sub">{{ with .Summary }}{{ . | plainify | truncate 120 }}{{ end }}</p>
+    <div class="row">
+      <span>{{ i18n "sota_altitude" }} <b>{{ printf "%dm" (int .Params.altitude_m) }}</b></span>
+      <span>{{ i18n "sota_points" }} <b>{{ printf "%d" (int .Params.points) }}</b></span>
+      <span><b>{{ printf "%d" (int .Params.qso_count) }}</b> {{ i18n "sota_qso_count" }}</span>
+      {{ with .Params.modes }}<span>{{ i18n "sota_modes" }} <b>{{ delimit . ", " }}</b></span>{{ end }}
+    </div>
+  </div>
+</a>

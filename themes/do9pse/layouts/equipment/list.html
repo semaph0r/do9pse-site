@@ -1,0 +1,23 @@
+{{ define "main" }}
+<section class="list-hero">
+  <div class="wrap">
+    <h1>{{ i18n "section_equipment" }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Content }}<div style="margin-top:14px;">{{ . }}</div>{{ end }}
+  </div>
+</section>
+
+<div class="wrap" style="padding: 48px 0;">
+  {{ $pages := .Pages.ByDate.Reverse }}
+  {{ if $pages }}
+    <div class="list-items three">
+      {{ range $pages }}{{ partial "equipment-card.html" . }}{{ end }}
+    </div>
+  {{ else }}
+    {{ partial "empty-state.html" (dict
+      "icon"     "🎛️"
+      "heading"  "empty_equipment_heading"
+      "body"     "empty_equipment_body") }}
+  {{ end }}
+</div>
+{{ end }}

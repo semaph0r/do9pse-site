@@ -1,0 +1,250 @@
+{{ define "main" }}
+
+{{/* ============= HERO POSTER ============= */}}
+<header class="poster">
+  <div class="stage"></div>
+  <svg class="art" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <circle cx="820" cy="240" r="90" fill="#f2b958"/>
+    <circle cx="820" cy="240" r="120" fill="#f2b958" opacity="0.2"/>
+    <path d="M0 360 L120 300 L240 340 L360 280 L520 330 L680 290 L820 340 L960 300 L1100 350 L1200 320 L1200 620 L0 620 Z" fill="#8a9480"/>
+    <path d="M0 420 L80 380 L180 410 L280 360 L400 400 L540 360 L680 420 L820 380 L960 430 L1080 390 L1200 420 L1200 620 L0 620 Z" fill="#5a6b3e"/>
+    <path d="M0 520 L80 460 L160 500 L260 440 L380 490 L520 450 L660 510 L800 460 L920 500 L1080 450 L1200 490 L1200 620 L0 620 Z" fill="#2d3e2a"/>
+    <path d="M0 560 L1200 560 L1200 620 L0 620 Z" fill="#1a2a1d"/>
+    <g fill="#1a2a1d">
+      <path d="M140 560 L128 510 L134 510 L124 475 L130 475 L120 440 L140 475 L146 475 L136 510 L152 510 Z"/>
+      <path d="M280 560 L270 520 L276 520 L266 490 L272 490 L262 460 L280 490 L288 490 L278 520 L290 520 Z"/>
+      <path d="M920 560 L910 515 L916 515 L906 485 L912 485 L902 455 L920 485 L928 485 L918 515 L930 515 Z"/>
+      <path d="M1040 560 L1030 520 L1036 520 L1026 490 L1032 490 L1022 460 L1040 490 L1048 490 L1038 520 L1050 520 Z"/>
+    </g>
+    <g transform="translate(380, 380)" stroke="#1a2a1d" stroke-width="2" fill="#2d3e2a">
+      <path d="M-20 180 L-6 40 L6 40 L20 180 Z"/>
+      <rect x="-28" y="20" width="56" height="28" fill="#7a4420" stroke="#1a2a1d"/>
+      <rect x="-22" y="26" width="10" height="10" fill="#f2b958"/>
+      <rect x="-8" y="26" width="10" height="10" fill="#f2b958"/>
+      <rect x="8" y="26" width="10" height="10" fill="#f2b958"/>
+      <path d="M-32 20 L0 2 L32 20 Z" fill="#7a4420" stroke="#1a2a1d"/>
+      <line x1="-20" y1="60" x2="20" y2="60"/>
+      <line x1="-20" y1="100" x2="20" y2="100"/>
+      <line x1="-20" y1="140" x2="20" y2="140"/>
+      <line x1="0" y1="2" x2="0" y2="-80" stroke-width="1.5"/>
+      <line x1="-10" y1="-30" x2="10" y2="-30" stroke-width="1"/>
+      <line x1="-14" y1="-50" x2="14" y2="-50" stroke-width="1"/>
+      <line x1="-18" y1="-70" x2="18" y2="-70" stroke-width="1"/>
+    </g>
+    <g transform="translate(380, 300)" fill="none" stroke="#f2b958" stroke-width="2" opacity="0.55">
+      <path d="M-40 0 Q 0 -30 40 0"/>
+      <path d="M-70 0 Q 0 -50 70 0"/>
+      <path d="M-100 0 Q 0 -70 100 0"/>
+    </g>
+    <g stroke="#1a2a1d" stroke-width="2" fill="none">
+      <path d="M620 160 Q 625 150, 630 160 Q 635 150, 640 160"/>
+      <path d="M680 140 Q 685 130, 690 140 Q 695 130, 700 140"/>
+      <path d="M960 120 Q 965 110, 970 120 Q 975 110, 980 120"/>
+    </g>
+  </svg>
+  <div class="ribbon">
+    <span>◆ {{ .Site.Params.qth }} · {{ .Site.Params.locator }} ◆</span>
+    <span>{{ i18n "hero_ribbon_right" }} · {{ .Site.Params.license_class }}</span>
+  </div>
+  <div class="title-block">
+    <div>
+      <span class="eyebrow">{{ i18n "hero_eyebrow" }}</span>
+      <h1>
+        <span class="kicker">{{ i18n "hero_kicker" }}</span>
+        {{ i18n "hero_title_line1" }}
+        <em>{{ i18n "hero_title_line2" }}</em>
+      </h1>
+      <p class="sub">{{ i18n "hero_sub" }}</p>
+    </div>
+    <div class="callsign-badge">
+      <div class="cs">{{ .Site.Params.callsign }}</div>
+      <div class="loc">{{ .Site.Params.qth | upper }} &middot; {{ .Site.Params.locator }}</div>
+    </div>
+  </div>
+</header>
+
+{{/* ============= ABOUT ============= */}}
+<section id="about">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ i18n "home_about_heading" }}</h2>
+      <span class="stamp">{{ i18n "home_about_stamp" }}</span>
+    </div>
+    <div class="about-wrap">
+      <div class="about-portrait" role="img" aria-label="{{ .Site.Params.operator }}, {{ .Site.Params.callsign }}" style="background-image:url('{{ .Site.Params.avatar | relURL }}');" data-caption="{{ .Site.Params.callsign }} · {{ .Site.Params.locator }}"></div>
+      <div class="about-text">
+        <p class="lede">{{ i18n "home_about_lede" }}</p>
+        <p>{{ i18n "home_about_body1" | replaceRE "\\{operator\\}" .Site.Params.operator | replaceRE "\\{callsign\\}" .Site.Params.callsign | replaceRE "\\{qth\\}" .Site.Params.qth | safeHTML }}</p>
+        <p>{{ i18n "home_about_body2" | safeHTML }}</p>
+        <div class="signature">{{ i18n "home_about_signature" }}</div>
+        <div class="stats-strip">
+          <div class="stat"><b>{{ .Site.Params.licensed_since | default "2004" }}</b><span>{{ i18n "home_stat_licensed" }}</span></div>
+          <div class="stat"><b>QRP</b><span>{{ i18n "home_stat_qrp" }}</span></div>
+          <div class="stat"><b>{{ .Site.Params.locator }}</b><span>{{ i18n "home_stat_grid" }}</span></div>
+          <div class="stat"><b>{{ .Site.Params.favourite_band | default "20m" }}</b><span>{{ i18n "home_stat_favband" }}</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+{{/* ============= PASSPORT STAMPS ============= */}}
+{{ $pota := where .Site.RegularPages "Type" "pota" }}
+{{ $sota := where .Site.RegularPages "Type" "sota" }}
+{{ $cota := where .Site.RegularPages "Type" "cota" }}
+{{ $activations := union $pota (union $sota $cota) }}
+{{ $stamps := first 8 (sort $activations "Date" "desc") }}
+
+<section id="stamps" class="stamps-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ i18n "home_passport_heading" }}</h2>
+      <span class="stamp">{{ i18n "home_passport_stamp" }}</span>
+    </div>
+    <div class="passport" data-title="FIELD PASSPORT · {{ .Site.Params.callsign }} · {{ .Site.Params.locator }}">
+      {{ if $stamps }}
+        <div class="stamps scatter">
+          {{ range $i, $p := $stamps }}
+            {{ $cls := index (slice "forest" "rust" "ink" "teal") (mod $i 4) }}
+            {{ $shape := index (slice "" "circle" "oct") (mod $i 3) }}
+            {{ $kind := "" }}
+            {{ $ref := "" }}
+            {{ $name := "" }}
+            {{ if eq .Type "pota" }}
+              {{ $kind = i18n "section_pota" }}
+              {{ $ref = .Params.park_ref }}
+              {{ $name = .Params.park_name | default .Title }}
+            {{ else if eq .Type "sota" }}
+              {{ $kind = i18n "section_sota" }}
+              {{ $ref = .Params.summit_ref }}
+              {{ $name = .Params.summit_name | default .Title }}
+            {{ else if eq .Type "cota" }}
+              {{ $kind = i18n "section_cota" }}
+              {{ $ref = .Params.castle_ref }}
+              {{ $name = .Params.castle_name | default .Title }}
+            {{ end }}
+            <a class="stamp-item {{ $cls }} {{ $shape }}" href="{{ .RelPermalink }}">
+              <div class="frame"></div>
+              <div class="kind">{{ $kind }}</div>
+              <div class="ref">{{ $ref }}</div>
+              <div class="name">{{ $name }}</div>
+              <div class="date">{{ .Date | time.Format ":date_long" }}</div>
+            </a>
+          {{ end }}
+        </div>
+      {{ else }}
+        <div class="stamps">
+          {{ range seq 8 }}
+            <div class="stamp-empty"><b>{{ i18n "passport_empty_label" }}</b>{{ i18n "passport_empty_body" }}</div>
+          {{ end }}
+        </div>
+        <p class="empty-note"><em>{{ i18n "passport_empty_note_strong" }}</em> {{ i18n "passport_empty_note" }}</p>
+      {{ end }}
+    </div>
+  </div>
+</section>
+
+{{/* ============= FIELD LOG (recent trips) ============= */}}
+{{ $recent := first 4 (sort $activations "Date" "desc") }}
+<section id="trips">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ i18n "home_fieldlog_heading" }}</h2>
+      <span class="stamp">{{ i18n "home_fieldlog_stamp" }}</span>
+    </div>
+    {{ if $recent }}
+      <div class="trips">
+        {{ range $recent }}
+          {{ if eq .Type "pota" }}{{ partial "pota-card.html" . }}
+          {{ else if eq .Type "sota" }}{{ partial "sota-card.html" . }}
+          {{ else if eq .Type "cota" }}{{ partial "cota-card.html" . }}
+          {{ end }}
+        {{ end }}
+      </div>
+    {{ else }}
+      <div class="home-empty-line">{{ i18n "home_fieldlog_empty" }}</div>
+    {{ end }}
+  </div>
+</section>
+
+{{/* ============= STATIONS (Equipment) ============= */}}
+{{ $equip := where .Site.RegularPages "Type" "equipment" }}
+{{ $recentEquip := first 6 (sort $equip "Date" "desc") }}
+<section id="stations" class="stations-section">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ i18n "home_stations_heading" }}</h2>
+      <span class="stamp">{{ i18n "home_stations_stamp" }}</span>
+    </div>
+    {{ if $recentEquip }}
+      <div class="stations-wrap">
+        <div class="station-card hq">
+          <span class="label">◆ {{ i18n "home_stations_hq" }}</span>
+          <h3>{{ i18n "home_stations_hq_title" }} · {{ .Site.Params.qth }}</h3>
+          <p class="tagline">{{ i18n "home_stations_hq_tagline" }}</p>
+          <div class="kit-list">
+            {{ range $i, $e := first 5 $recentEquip }}
+              <a class="item" href="{{ .RelPermalink }}">
+                <span class="idx">{{ printf "%02d" (add $i 1) }}</span>
+                <div>
+                  <div class="name">{{ .Title }}</div>
+                  <div class="sub">{{ .Params.manufacturer }}{{ with .Params.model }} &middot; {{ . }}{{ end }}{{ if gt (int .Params.power_w) 0 }} · {{ printf "%d" (int .Params.power_w) }}{{ i18n "eq_power_unit" }}{{ end }}</div>
+                </div>
+                <span class="tag{{ if .Params.portable }} rust{{ end }}">{{ if .Params.portable }}{{ i18n "home_stations_tag_field" }}{{ else }}{{ i18n "home_stations_tag_shack" }}{{ end }}</span>
+              </a>
+            {{ end }}
+          </div>
+        </div>
+        <div class="station-card way">
+          <span class="label">◇ {{ i18n "home_stations_way" }}</span>
+          <h3>{{ i18n "home_stations_way_title" }}</h3>
+          <p class="tagline">{{ i18n "home_stations_way_tagline" }}</p>
+          <div class="kit-list">
+            {{ range $i, $e := first 5 (where $equip "Params.portable" true) }}
+              <a class="item" href="{{ .RelPermalink }}">
+                <span class="idx">{{ printf "%02d" (add $i 1) }}</span>
+                <div>
+                  <div class="name">{{ .Title }}</div>
+                  <div class="sub">{{ .Params.category }}{{ with .Params.manufacturer }} &middot; {{ . }}{{ end }}</div>
+                </div>
+                <span class="tag rust">{{ i18n "home_stations_tag_portable" }}</span>
+              </a>
+            {{ end }}
+          </div>
+        </div>
+      </div>
+    {{ else }}
+      <div class="home-empty-line">{{ i18n "home_stations_empty" }}</div>
+    {{ end }}
+  </div>
+</section>
+
+{{/* ============= DISPATCHES (Blog) ============= */}}
+{{ $blog := first 3 (sort (where .Site.RegularPages "Type" "blog") "Date" "desc") }}
+<section id="blog" class="blog-wrap">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{{ i18n "home_dispatches_heading" }}</h2>
+      <span class="stamp">{{ i18n "home_dispatches_stamp" }}</span>
+    </div>
+    {{ if $blog }}
+      <div class="blog">
+        {{ range $blog }}
+          <a class="post" href="{{ .RelPermalink }}">
+            <div class="meta">
+              {{ with index .Params.categories 0 }}<span class="cat">{{ . }}</span>{{ end }}
+              {{ .Date | time.Format ":date_long" }} &middot; {{ .ReadingTime }} {{ i18n "blog_minutes" }}
+            </div>
+            <h4>{{ .Title }}</h4>
+            <p>{{ .Summary | plainify | truncate 140 }}</p>
+            <div class="read">{{ i18n "blog_read_more" }} ─▸</div>
+          </a>
+        {{ end }}
+      </div>
+    {{ else }}
+      <div class="home-empty-line">{{ i18n "home_dispatches_empty" }}</div>
+    {{ end }}
+  </div>
+</section>
+
+{{ end }}

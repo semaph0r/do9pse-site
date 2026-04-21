@@ -1,0 +1,23 @@
+<nav class="top" aria-label="Primary">
+  <div class="wrap row">
+    <div class="brand">
+      <a href="{{ "/" | relLangURL }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#f0c878" stroke-width="2" aria-hidden="true">
+          <path d="M2 20 L8 8 L12 14 L16 6 L22 20 Z" fill="#f0c878"/>
+        </svg>
+        {{ i18n "site_brand" | default (printf "FIELD STATION · %s" .Site.Params.callsign) }}
+      </a>
+    </div>
+    <button class="nav-toggle" aria-label="{{ i18n "aria_nav_toggle" }}" aria-expanded="false" type="button">≡</button>
+    <ul>
+      {{ range .Site.Menus.main }}
+        {{ $key := printf "nav_%s" (lower .Name) }}
+        {{ $label := i18n $key }}
+        {{ if not $label }}{{ $label = .Name }}{{ end }}
+        <li><a href="{{ .URL | relLangURL }}"{{ if $.IsMenuCurrent "main" . }} class="active" aria-current="page"{{ else if $.HasMenuCurrent "main" . }} class="active"{{ end }}>{{ $label }}</a></li>
+      {{ end }}
+    </ul>
+    {{ partial "lang-switcher.html" . }}
+    <div class="meta">{{ .Site.Params.locator }} · {{ .Site.Params.callsign }}</div>
+  </div>
+</nav>

@@ -1,0 +1,24 @@
+{{/* Render only when more than one non-disabled language is configured. */}}
+{{ $active := slice }}
+{{ range .Site.Languages }}
+  {{ if not .Disabled }}
+    {{ $active = $active | append . }}
+  {{ end }}
+{{ end }}
+{{ if gt (len $active) 1 }}
+<nav class="lang-switch" aria-label="{{ i18n "aria_lang_switch" }}">
+  {{ range $active }}
+    {{ $target := $ }}
+    {{ with $.Site.GetPage $.Path }}{{ $target = . }}{{ end }}
+    {{ with ($target.Translations) }}
+      {{ range . }}
+        {{ if eq .Language.Lang $.Lang }}
+          <a href="{{ .Permalink }}"{{ if eq $.Site.Language.Lang .Language.Lang }} class="on"{{ end }}>{{ .Language.Lang | upper }}</a>
+        {{ end }}
+      {{ end }}
+    {{ else }}
+      <a href="{{ .LanguagePrefix }}/"{{ if eq $.Site.Language.Lang .Lang }} class="on"{{ end }}>{{ .Lang | upper }}</a>
+    {{ end }}
+  {{ end }}
+</nav>
+{{ end }}

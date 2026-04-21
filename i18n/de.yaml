@@ -1,0 +1,170 @@
+# ================================================================
+# DO9PSE — German translation stub. All values must be translated
+# before enabling the German language in hugo.toml.
+# See README.md -> "Activating German" for the full checklist.
+# ================================================================
+
+# -------- Site meta --------
+site_brand:        "FIXME"
+
+# -------- Navigation --------
+nav_home:          "FIXME"
+nav_blog:          "FIXME"
+nav_pota:          "FIXME"
+nav_sota:          "FIXME"
+nav_cota:          "FIXME"
+nav_equipment:     "FIXME"
+nav_about:         "FIXME"
+
+# -------- Section headings --------
+section_blog:      "FIXME"
+section_pota:      "FIXME"
+section_sota:      "FIXME"
+section_cota:      "FIXME"
+section_equipment: "FIXME"
+
+# -------- Hero / home page poster --------
+hero_eyebrow:        "FIXME"
+hero_kicker:         "FIXME"
+hero_title_line1:    "FIXME"
+hero_title_line2:    "FIXME"
+hero_sub:            "FIXME"
+hero_ribbon_right:   "FIXME"
+
+# -------- Home page sections --------
+home_about_heading:        "FIXME"
+home_about_stamp:          "FIXME"
+home_about_lede:           "FIXME"
+home_about_body1:          "FIXME"
+home_about_body2:          "FIXME"
+home_about_signature:      "FIXME"
+home_stat_licensed:        "FIXME"
+home_stat_qrp:             "FIXME"
+home_stat_grid:            "FIXME"
+home_stat_favband:         "FIXME"
+
+home_passport_heading:     "FIXME"
+home_passport_stamp:       "FIXME"
+passport_empty_label:      "FIXME"
+passport_empty_body:       "FIXME"
+passport_empty_note_strong: "FIXME"
+passport_empty_note:       "FIXME"
+
+home_fieldlog_heading:     "FIXME"
+home_fieldlog_stamp:       "FIXME"
+home_fieldlog_empty:       "FIXME"
+
+home_stations_heading:     "FIXME"
+home_stations_stamp:       "FIXME"
+home_stations_hq:          "FIXME"
+home_stations_hq_title:    "FIXME"
+home_stations_hq_tagline:  "FIXME"
+home_stations_way:         "FIXME"
+home_stations_way_title:   "FIXME"
+home_stations_way_tagline: "FIXME"
+home_stations_tag_field:   "FIXME"
+home_stations_tag_shack:   "FIXME"
+home_stations_tag_portable: "FIXME"
+home_stations_empty:       "FIXME"
+
+home_dispatches_heading:   "FIXME"
+home_dispatches_stamp:     "FIXME"
+home_dispatches_empty:     "FIXME"
+
+# -------- POTA metadata labels --------
+pota_park_ref:      "FIXME"
+pota_park_name:     "FIXME"
+pota_location:      "FIXME"
+pota_bands:         "FIXME"
+pota_modes:         "FIXME"
+pota_qso_count:     "FIXME"
+pota_qualified:     "FIXME"
+pota_logbook:       "FIXME"
+pota_yes:           "FIXME"
+pota_no:            "FIXME"
+
+# -------- SOTA metadata labels --------
+sota_summit_ref:    "FIXME"
+sota_summit_name:   "FIXME"
+sota_altitude:      "FIXME"
+sota_points:        "FIXME"
+sota_bands:         "FIXME"
+sota_modes:         "FIXME"
+sota_qso_count:     "FIXME"
+sota_s2s:           "FIXME"
+sota_qualified:     "FIXME"
+sota_logbook:       "FIXME"
+sota_gpx:           "FIXME"
+
+# -------- COTA metadata labels --------
+cota_castle_ref:    "FIXME"
+cota_castle_name:   "FIXME"
+cota_location:      "FIXME"
+cota_castle_type:   "FIXME"
+cota_build_century: "FIXME"
+cota_bands:         "FIXME"
+cota_modes:         "FIXME"
+cota_qso_count:     "FIXME"
+cota_qualified:     "FIXME"
+cota_logbook:       "FIXME"
+cota_website:       "FIXME"
+cota_gpx:           "FIXME"
+cota_yes:           "FIXME"
+cota_no:            "FIXME"
+
+# -------- Equipment metadata labels --------
+eq_category:        "FIXME"
+eq_manufacturer:    "FIXME"
+eq_model:           "FIXME"
+eq_acquired:        "FIXME"
+eq_retired:         "FIXME"
+eq_bands:           "FIXME"
+eq_modes:           "FIXME"
+eq_power:           "FIXME"
+eq_power_unit:      "FIXME"
+eq_portable:        "FIXME"
+eq_rating:          "FIXME"
+eq_manual:          "FIXME"
+eq_purchase:        "FIXME"
+eq_rig:             "FIXME"
+eq_antenna:         "FIXME"
+eq_used_on:         "FIXME"
+
+# -------- Blog labels --------
+blog_read_more:     "FIXME"
+blog_posted_on:     "FIXME"
+blog_tags:          "FIXME"
+blog_rss:           "FIXME"
+blog_minutes:       "FIXME"
+
+# -------- Empty states --------
+empty_section_heading:    "FIXME"
+empty_section_body:       "FIXME"
+empty_blog_heading:       "FIXME"
+empty_blog_body:          "FIXME"
+empty_blog_cta:           "FIXME"
+empty_pota_heading:       "FIXME"
+empty_pota_body:          "FIXME"
+empty_pota_cta:           "FIXME"
+empty_sota_heading:       "FIXME"
+empty_sota_body:          "FIXME"
+empty_sota_cta:           "FIXME"
+empty_cota_heading:       "FIXME"
+empty_cota_body:          "FIXME"
+empty_cota_cta:           "FIXME"
+empty_equipment_heading:  "FIXME"
+empty_equipment_body:     "FIXME"
+
+# -------- Footer --------
+footer_rights:      "FIXME"
+footer_built:       "FIXME"
+footer_tagline:     "FIXME"
+footer_signoff:     "FIXME"
+footer_directories: "FIXME"
+footer_feeds:       "FIXME"
+footer_contact:     "FIXME"
+
+# -------- Accessibility --------
+aria_lang_switch:   "FIXME"
+aria_nav_toggle:    "FIXME"
+aria_rss:           "FIXME"

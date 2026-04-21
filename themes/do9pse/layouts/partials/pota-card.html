@@ -1,0 +1,15 @@
+{{/* Expects a .Page (Regular Page) with POTA front matter. */}}
+<a class="trip" href="{{ .RelPermalink }}">
+  <div class="map" aria-hidden="true">◉</div>
+  <div class="body">
+    <div class="refn pota">POTA · {{ .Params.park_ref }}</div>
+    <span class="date">{{ .Date | time.Format ":date_long" }}</span>
+    <h3>{{ .Params.park_name | default .Title }}</h3>
+    <p class="sub">{{ .Params.location }}{{ with .Summary }} &mdash; {{ . | plainify | truncate 120 }}{{ end }}</p>
+    <div class="row">
+      <span><b>{{ printf "%d" (int .Params.qso_count) }}</b> {{ i18n "pota_qso_count" }}</span>
+      {{ with .Params.bands }}<span>{{ i18n "pota_bands" }} <b>{{ delimit . ", " }}</b></span>{{ end }}
+      {{ with .Params.modes }}<span>{{ i18n "pota_modes" }} <b>{{ delimit . ", " }}</b></span>{{ end }}
+    </div>
+  </div>
+</a>

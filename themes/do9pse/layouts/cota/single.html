@@ -1,0 +1,42 @@
+{{ define "main" }}
+<article class="single-wrap">
+  <div class="crumb">
+    <a href="{{ "/" | relLangURL }}">{{ i18n "nav_home" }}</a> /
+    <a href="{{ "/cota/" | relLangURL }}">{{ i18n "section_cota" }}</a>
+  </div>
+  <h1>{{ .Title }}</h1>
+  <div class="meta-line">{{ .Date | time.Format ":date_long" }}</div>
+
+  <dl class="meta-table">
+    <dt>{{ i18n "cota_castle_ref" }}</dt><dd>{{ .Params.castle_ref }}</dd>
+    <dt>{{ i18n "cota_castle_name" }}</dt><dd>{{ .Params.castle_name }}</dd>
+    {{ with .Params.location }}<dt>{{ i18n "cota_location" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.castle_type }}<dt>{{ i18n "cota_castle_type" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.build_century }}<dt>{{ i18n "cota_build_century" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.bands }}<dt>{{ i18n "cota_bands" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{ with .Params.modes }}<dt>{{ i18n "cota_modes" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    <dt>{{ i18n "cota_qso_count" }}</dt><dd>{{ printf "%d" (int .Params.qso_count) }}</dd>
+    <dt>{{ i18n "cota_qualified" }}</dt><dd>{{ if .Params.qualified }}{{ i18n "cota_yes" }}{{ else }}{{ i18n "cota_no" }}{{ end }}</dd>
+    {{ with .Params.rig }}
+      {{ $rig := where $.Site.RegularPages "Params.slug" . }}
+      {{ if $rig }}<dt>{{ i18n "eq_rig" }}</dt><dd><a href="{{ (index $rig 0).RelPermalink }}">{{ (index $rig 0).Title }}</a></dd>{{ end }}
+    {{ end }}
+    {{ with .Params.antenna }}
+      {{ $ant := where $.Site.RegularPages "Params.slug" . }}
+      {{ if $ant }}<dt>{{ i18n "eq_antenna" }}</dt><dd><a href="{{ (index $ant 0).RelPermalink }}">{{ (index $ant 0).Title }}</a></dd>{{ end }}
+    {{ end }}
+    {{ with .Params.gpx_track }}<dt>{{ i18n "cota_gpx" }}</dt><dd><a href="{{ . | relURL }}">{{ i18n "cota_gpx" }}</a></dd>{{ end }}
+    {{ with .Params.website_url }}<dt>{{ i18n "cota_website" }}</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd>{{ end }}
+    {{ with .Params.logbook_url }}<dt>{{ i18n "cota_logbook" }}</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd>{{ end }}
+  </dl>
+
+  <div class="body">{{ .Content }}</div>
+
+  {{ with .Params.tags }}
+    <div class="tag-row">
+      <span>{{ i18n "blog_tags" }}:</span>
+      {{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}
+    </div>
+  {{ end }}
+</article>
+{{ end }}

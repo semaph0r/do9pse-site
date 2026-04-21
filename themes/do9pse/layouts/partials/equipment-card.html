@@ -1,0 +1,14 @@
+{{/* Expects a .Page (Regular Page) with Equipment front matter. */}}
+<a class="equipment-card" href="{{ .RelPermalink }}">
+  <div class="cat">{{ .Params.category }}</div>
+  <h3>{{ .Title }}</h3>
+  <div class="man">{{ .Params.manufacturer }}{{ with .Params.model }} &middot; {{ . }}{{ end }}</div>
+  {{ with .Summary }}<p style="font-family:var(--serif); font-size:14px; color:var(--ink-soft); margin:0 0 12px; line-height:1.55;">{{ . | plainify | truncate 140 }}</p>{{ end }}
+  <div class="stack">
+    {{ if .Params.portable }}<span>{{ i18n "eq_portable" }}</span>{{ end }}
+    {{ with .Params.power_w }}{{ if gt (int .) 0 }}<span>{{ printf "%d %s" (int .) (i18n "eq_power_unit") }}</span>{{ end }}{{ end }}
+    {{ range .Params.bands }}<span>{{ . }}</span>{{ end }}
+    {{ range .Params.modes }}<span>{{ . }}</span>{{ end }}
+  </div>
+  {{ with .Params.retired }}<span class="retired">{{ i18n "eq_retired" }} {{ . }}</span>{{ end }}
+</a>

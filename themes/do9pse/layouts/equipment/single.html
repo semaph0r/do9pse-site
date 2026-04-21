@@ -1,0 +1,53 @@
+{{ define "main" }}
+<article class="single-wrap">
+  <div class="crumb">
+    <a href="{{ "/" | relLangURL }}">{{ i18n "nav_home" }}</a> /
+    <a href="{{ "/equipment/" | relLangURL }}">{{ i18n "section_equipment" }}</a>
+  </div>
+  <h1>{{ .Title }}</h1>
+  <div class="meta-line">{{ .Params.manufacturer }}{{ with .Params.model }} &middot; {{ . }}{{ end }}</div>
+
+  {{ with .Params.image }}<img class="cover-image" src="{{ . | relURL }}" alt="{{ $.Title }}"/>{{ end }}
+
+  <dl class="meta-table">
+    <dt>{{ i18n "eq_category" }}</dt><dd>{{ .Params.category }}</dd>
+    {{ with .Params.manufacturer }}<dt>{{ i18n "eq_manufacturer" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.model }}<dt>{{ i18n "eq_model" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.acquired }}<dt>{{ i18n "eq_acquired" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.retired }}<dt>{{ i18n "eq_retired" }}</dt><dd>{{ . }}</dd>{{ end }}
+    {{ with .Params.bands }}<dt>{{ i18n "eq_bands" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{ with .Params.modes }}<dt>{{ i18n "eq_modes" }}</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+    {{ if gt (int .Params.power_w) 0 }}<dt>{{ i18n "eq_power" }}</dt><dd>{{ printf "%d %s" (int .Params.power_w) (i18n "eq_power_unit") }}</dd>{{ end }}
+    <dt>{{ i18n "eq_portable" }}</dt><dd>{{ if .Params.portable }}{{ i18n "pota_yes" }}{{ else }}{{ i18n "pota_no" }}{{ end }}</dd>
+    {{ if gt (int .Params.review_score) 0 }}<dt>{{ i18n "eq_rating" }}</dt><dd>{{ printf "%d / 5" (int .Params.review_score) }}</dd>{{ end }}
+    {{ with .Params.manual_url }}<dt>{{ i18n "eq_manual" }}</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd>{{ end }}
+    {{ with .Params.purchase_url }}<dt>{{ i18n "eq_purchase" }}</dt><dd><a href="{{ . }}" rel="noopener">{{ . }}</a></dd>{{ end }}
+  </dl>
+
+  {{ with .Params.summary }}<p style="font-family:var(--display); font-size:18px; color:var(--forest-deep); line-height:1.45; margin:18px 0 22px;">{{ . }}</p>{{ end }}
+
+  <div class="body">{{ .Content }}</div>
+
+  {{/* Back-references: activations that used this equipment. */}}
+  {{ $slug := .Params.slug }}
+  {{ $users := where .Site.RegularPages "Params.rig" $slug | union (where .Site.RegularPages "Params.antenna" $slug) }}
+  {{ if $users }}
+    <h2 style="font-family:var(--display); margin-top:36px; font-size:22px; text-transform:uppercase; color:var(--forest-deep);">{{ i18n "eq_used_on" }}</h2>
+    <div class="list-items two" style="margin-top:16px;">
+      {{ range ($users.ByDate.Reverse) }}
+        {{ if eq .Type "pota" }}{{ partial "pota-card.html" . }}
+        {{ else if eq .Type "sota" }}{{ partial "sota-card.html" . }}
+        {{ else if eq .Type "cota" }}{{ partial "cota-card.html" . }}
+        {{ end }}
+      {{ end }}
+    </div>
+  {{ end }}
+
+  {{ with .Params.tags }}
+    <div class="tag-row">
+      <span>{{ i18n "blog_tags" }}:</span>
+      {{ range . }}<a href="{{ "/tags/" | relLangURL }}{{ . | urlize }}/">#{{ . }}</a>{{ end }}
+    </div>
+  {{ end }}
+</article>
+{{ end }}

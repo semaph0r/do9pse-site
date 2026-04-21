@@ -1,0 +1,25 @@
+{{ define "main" }}
+<section class="list-hero">
+  <div class="wrap">
+    <h1>{{ i18n "section_pota" }}</h1>
+    {{ with .Description }}<p>{{ . }}</p>{{ end }}
+    {{ with .Content }}<div style="margin-top:14px;">{{ . }}</div>{{ end }}
+  </div>
+</section>
+
+<div class="wrap" style="padding: 48px 0;">
+  {{ $pages := .Pages.ByDate.Reverse }}
+  {{ if $pages }}
+    <div class="trips">
+      {{ range $pages }}{{ partial "pota-card.html" . }}{{ end }}
+    </div>
+  {{ else }}
+    {{ partial "empty-state.html" (dict
+      "icon"     "📻"
+      "heading"  "empty_pota_heading"
+      "body"     "empty_pota_body"
+      "cta_text" "empty_pota_cta"
+      "cta_url"  "https://parksontheair.com") }}
+  {{ end }}
+</div>
+{{ end }}

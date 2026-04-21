@@ -1,0 +1,10 @@
+name         = "do9pse"
+license      = "MIT"
+description  = "Personal ham radio site theme for DO9PSE — a hand-rolled field-station design."
+homepage     = "https://do9pse.de"
+tags         = ["personal", "ham-radio", "blog"]
+features     = ["i18n", "taxonomies", "pagination", "rss"]
+min_version  = "0.120.0"
+
+[author]
+  name = "DO9PSE"

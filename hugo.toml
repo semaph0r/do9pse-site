@@ -1,0 +1,95 @@
+baseURL        = "https://do9pse.de"
+languageCode   = "en"
+title          = "DO9PSE – Ham Radio"
+theme          = "do9pse"
+paginate       = 10
+enableRobotsTXT = true
+enableGitInfo  = true
+
+defaultContentLanguage          = "en"
+defaultContentLanguageInSubdir  = false
+
+[markup]
+  [markup.goldmark]
+    [markup.goldmark.renderer]
+      unsafe = true
+  [markup.highlight]
+    style          = "tango"
+    lineNos        = false
+    tabWidth       = 2
+    noClasses      = true
+
+[languages]
+  [languages.en]
+    languageName = "English"
+    languageCode = "en"
+    weight       = 1
+    title        = "DO9PSE – Ham Radio"
+
+  # Pre-declared but disabled. Activate when German content and translations
+  # are ready. See README.md — "Activating German" section.
+  [languages.de]
+    languageName = "Deutsch"
+    languageCode = "de"
+    weight       = 2
+    title        = "DO9PSE – Amateurfunk"
+    disabled     = true
+
+[params]
+  callsign        = "DO9PSE"
+  operator        = "Patrik"                                # FIXME — confirm operator name
+  qth             = "Koblenz"                               # FIXME — confirm QTH
+  locator         = "JO30"                                  # FIXME — confirm Maidenhead locator (e.g. JO30LM)
+  license_class   = "Class E"                               # FIXME — confirm license class
+  bio             = "Short bio shown on home and about page."  # FIXME — replace with real bio
+  qrz_url         = "https://www.qrz.com/db/DO9PSE"
+  eqsl_url        = ""
+  lotw_active     = true
+  avatar          = "/images/avatar.jpg"
+  licensed_since  = "2004"
+  favourite_band  = "20m"
+
+[menu]
+  [[menu.main]]
+    name   = "Home"
+    url    = "/"
+    weight = 1
+  [[menu.main]]
+    name   = "Blog"
+    url    = "/blog/"
+    weight = 2
+  [[menu.main]]
+    name   = "POTA"
+    url    = "/pota/"
+    weight = 3
+  [[menu.main]]
+    name   = "SOTA"
+    url    = "/sota/"
+    weight = 4
+  [[menu.main]]
+    name   = "COTA"
+    url    = "/cota/"
+    weight = 5
+  [[menu.main]]
+    name   = "Equipment"
+    url    = "/equipment/"
+    weight = 6
+  [[menu.main]]
+    name   = "About"
+    url    = "/about/"
+    weight = 7
+
+[taxonomies]
+  tag      = "tags"
+  band     = "bands"
+  mode     = "modes"
+  category = "categories"
+
+[outputs]
+  home    = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[sitemap]
+  changefreq = "weekly"
+  priority   = 0.5
+  filename   = "sitemap.xml"
